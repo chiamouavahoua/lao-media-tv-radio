@@ -14,15 +14,15 @@ const CONFIG = {
     TEST_RADIO_STREAM_URL: "https://ice1.somafm.com/groovesalad-128-mp3",
 
     // ບໍ່ບັງຄັບ: URL JSON ຂອງ Now Playing  ຮູບແບບ {"title":"...","host":"..."}
-    NOWPLAYING_URL: "",
+    NOWPLAYING_URL: "http://192.168.1.125:8888/mystream/index.m3u8",
 
     LOGO: "images/logo.png",
-    FACEBOOK_URL: "#",
-    YOUTUBE_URL: "#",
-    TIKTOK_URL: "#",
+    FACEBOOK_URL: "https://www.facebook.com/vte9cha",
+    YOUTUBE_URL: "https://www.youtube.com/@vte9channel",
+    TIKTOK_URL: "https://www.tiktok.com/@vte9_channel?is_from_webapp=1&sender_device=pc",
     ADDRESS: "ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ",
-    PHONE: "+856 21 000 000",
-    EMAIL: "info@laomedia.example"
+    PHONE: "+856 20 9633 0466",
+    EMAIL: "vte9channel@gmail.com"
 };
 CONFIG.tvUrl = () => CONFIG.TEST_MODE ? CONFIG.TEST_TV_STREAM_URL : CONFIG.TV_STREAM_URL;
 CONFIG.radioUrl = () => CONFIG.TEST_MODE ? CONFIG.TEST_RADIO_STREAM_URL : CONFIG.RADIO_STREAM_URL;
