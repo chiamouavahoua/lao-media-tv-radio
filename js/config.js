@@ -10,7 +10,7 @@ const CONFIG = {
     RADIO_STREAM_URL: "YOUR_RADIO_STREAM_URL", // mp3 / aac / Icecast / .m3u8
 
     // Stream ສຳລັບທົດສອບ (ໃຊ້ເມື່ອ TEST_MODE = true)
-    TEST_TV_STREAM_URL: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    TEST_TV_STREAM_URL: "http://192.168.1.125:8888/mystream/index.m3u8",
     TEST_RADIO_STREAM_URL: "https://ice1.somafm.com/groovesalad-128-mp3",
 
     // ບໍ່ບັງຄັບ: URL JSON ຂອງ Now Playing  ຮູບແບບ {"title":"...","host":"..."}
