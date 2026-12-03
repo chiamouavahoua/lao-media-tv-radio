@@ -3,7 +3,7 @@ const CONFIG = {
     // true = ໃຊ້ Test Stream / Demo | false = ໃຊ້ Stream ຈິງ
     TEST_MODE: true,
 
-    STATION_NAME: "LAO MEDIA",
+    STATION_NAME: "VTE9 CHANNEL",
 
     // Stream ຈິງ (ໃຊ້ເມື່ອ TEST_MODE = true)
     TV_STREAM_URL: "http://192.168.1.125:8888/mystream/index.m3u8",       // .m3u8 ຫຼື .mp4
