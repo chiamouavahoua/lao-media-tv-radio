@@ -1,0 +1,5 @@
+@media(max-width:992px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}footer .in{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+.burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#0a2a6b;padding:8px 16px 14px}.menu.open{display:flex}
+.topbar .soc{display:none}h1{font-size:1.5rem}}
+@media(max-width:560px){.grid,.g2,footer .in{grid-template-columns:1fr}.container{padding:16px 12px}.row{padding:10px 12px;gap:10px}.ctrl .vol{width:64px}}

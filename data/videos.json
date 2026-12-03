@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "title": "ສະຫຼຸບຂ່າວປະຈຳອາທິດ",
+    "category": "ຂ່າວ",
+    "date": "2026-11-21",
+    "thumb": "images/programs/video01.jpg",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  {
+    "id": 2,
+    "title": "ລາຍການພິເສດ: ດົນຕີລາວ",
+    "category": "ລາຍການ",
+    "date": "2026-11-22",
+    "thumb": "images/programs/video02.jpg",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  {
+    "id": 3,
+    "title": "ສຳພາດຜູ້ປະກອບການໜຸ່ມ",
+    "category": "ສຳພາດ",
+    "date": "2026-11-23",
+    "thumb": "images/programs/video03.jpg",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  },
+  {
+    "id": 4,
+    "title": "ສາລະຄະດີ: ທຳມະຊາດລາວ",
+    "category": "ສາລະຄະດີ",
+    "date": "2026-11-24",
+    "thumb": "images/programs/video04.jpg",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  }
+]

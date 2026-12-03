@@ -1,0 +1,28 @@
+/* ===== ຕັ້ງຄ່າຫຼັກ: ປ່ຽນຄ່າຢູ່ບ່ອນນີ້ບ່ອນດຽວ ===== */
+const CONFIG = {
+    // true = ໃຊ້ Test Stream / Demo | false = ໃຊ້ Stream ຈິງ
+    TEST_MODE: true,
+
+    STATION_NAME: "LAO MEDIA",
+
+    // Stream ຈິງ (ໃຊ້ເມື່ອ TEST_MODE = false)
+    TV_STREAM_URL: "YOUR_TV_STREAM_URL",       // .m3u8 ຫຼື .mp4
+    RADIO_STREAM_URL: "YOUR_RADIO_STREAM_URL", // mp3 / aac / Icecast / .m3u8
+
+    // Stream ສຳລັບທົດສອບ (ໃຊ້ເມື່ອ TEST_MODE = true)
+    TEST_TV_STREAM_URL: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    TEST_RADIO_STREAM_URL: "https://ice1.somafm.com/groovesalad-128-mp3",
+
+    // ບໍ່ບັງຄັບ: URL JSON ຂອງ Now Playing  ຮູບແບບ {"title":"...","host":"..."}
+    NOWPLAYING_URL: "",
+
+    LOGO: "images/logo.png",
+    FACEBOOK_URL: "#",
+    YOUTUBE_URL: "#",
+    TIKTOK_URL: "#",
+    ADDRESS: "ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ",
+    PHONE: "+856 21 000 000",
+    EMAIL: "info@laomedia.example"
+};
+CONFIG.tvUrl = () => CONFIG.TEST_MODE ? CONFIG.TEST_TV_STREAM_URL : CONFIG.TV_STREAM_URL;
+CONFIG.radioUrl = () => CONFIG.TEST_MODE ? CONFIG.TEST_RADIO_STREAM_URL : CONFIG.RADIO_STREAM_URL;
