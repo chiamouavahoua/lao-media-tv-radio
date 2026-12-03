@@ -1,4 +1,4 @@
-# LAO MEDIA TV & RADIO — V1.0
+# VTE9 CHANNEL TV & RADIO — V1.0
 
 ເວັບໄຊທ໌ Static (HTML/CSS/JS) ບໍ່ຕ້ອງໃຊ້ Backend ຫຼື Database. ຮອງຮັບພາສາລາວ, Desktop/Tablet/Mobile.
 ຂ່າວ ແລະ ລາຍການໃນໂຄງການ ແມ່ນຂໍ້ມູນຕົວຢ່າງ (Demo) ໃຫ້ປ່ຽນກ່ອນໃຊ້ງານຈິງ.
