@@ -5,8 +5,8 @@ const CONFIG = {
 
     STATION_NAME: "LAO MEDIA",
 
-    // Stream ຈິງ (ໃຊ້ເມື່ອ TEST_MODE = false)
-    TV_STREAM_URL: "YOUR_TV_STREAM_URL",       // .m3u8 ຫຼື .mp4
+    // Stream ຈິງ (ໃຊ້ເມື່ອ TEST_MODE = true)
+    TV_STREAM_URL: "http://192.168.1.125:8888/mystream/index.m3u8",       // .m3u8 ຫຼື .mp4
     RADIO_STREAM_URL: "YOUR_RADIO_STREAM_URL", // mp3 / aac / Icecast / .m3u8
 
     // Stream ສຳລັບທົດສອບ (ໃຊ້ເມື່ອ TEST_MODE = true)
