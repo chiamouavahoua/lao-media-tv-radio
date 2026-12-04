@@ -6,15 +6,15 @@ const CONFIG = {
     STATION_NAME: "VTE9 CHANNEL",
 
     // Stream ຈິງ (ໃຊ້ເມື່ອ TEST_MODE = true)
-    TV_STREAM_URL: "http://192.168.1.125:8888/mystream/index.m3u8",       // .m3u8 ຫຼື .mp4
+    TV_STREAM_URL: "http://115.84.112.80:8888/mystream/index.m3u8",       // .m3u8 ຫຼື .mp4
     RADIO_STREAM_URL: "YOUR_RADIO_STREAM_URL", // mp3 / aac / Icecast / .m3u8
 
     // Stream ສຳລັບທົດສອບ (ໃຊ້ເມື່ອ TEST_MODE = true)
-    TEST_TV_STREAM_URL: "http://192.168.1.125:8888/mystream/index.m3u8",
+    TEST_TV_STREAM_URL: "http://115.84.112.80:8888/mystream/index.m3u8",
     TEST_RADIO_STREAM_URL: "https://ice1.somafm.com/groovesalad-128-mp3",
 
     // ບໍ່ບັງຄັບ: URL JSON ຂອງ Now Playing  ຮູບແບບ {"title":"...","host":"..."}
-    NOWPLAYING_URL: "http://192.168.1.125:8888/mystream/index.m3u8",
+    NOWPLAYING_URL: "http://115.84.112.80:8888/mystream/index.m3u8",
 
     LOGO: "images/logo.png",
     FACEBOOK_URL: "https://www.facebook.com/vte9cha",
