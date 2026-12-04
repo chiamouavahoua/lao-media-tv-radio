@@ -9,9 +9,30 @@ function initTV(box) {
           <input type="range" class="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"><button class="fs" aria-label="Fullscreen">⛶</button></div></div>
       <div class="now"><span class="live-badge"><i></i>LIVE</span> ລາຍການ: <b class="np">-</b></div></div>`;
     const v = $('video', box), url = CONFIG.tvUrl(), pl = $('.player', box);
-    const show = (s, f) => $(s, box).hidden = !f;
+    const show = (s, f) => { const element = $(s, box); if (element) element.hidden = !f; };
     let hls, loaded = false, retry;
-    const fail = () => { show('.spin', false); show('.perr', true); show('.big-play', true); };
+    let embedded = false;
+    const tunnelPlaylist = /^https:\/\/[^/]+\.trycloudflare\.com\/.+\/index\.m3u8$/i.test(url);
+    const fail = () => {
+        if (embedded) return;
+        if (tunnelPlaylist) {
+            embedded = true;
+            if (hls) hls.destroy();
+            v.pause();
+
+            const frame = document.createElement('iframe');
+            frame.src = url.replace(/\/index\.m3u8$/i, '');
+            frame.title = `${CONFIG.STATION_NAME} TV Live`;
+            frame.allow = 'autoplay; fullscreen';
+            frame.allowFullscreen = true;
+            frame.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+            pl.replaceChildren(frame);
+            return;
+        }
+        show('.spin', false);
+        show('.perr', true);
+        show('.big-play', true);
+    };
     const invalid = !url || url.startsWith('YOUR_');
     function load() {
         loaded = true; show('.perr', false); show('.spin', true);
@@ -19,7 +40,7 @@ function initTV(box) {
         if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;           // native HLS
         else if (window.Hls && Hls.isSupported()) {                                  // hls.js
             hls = new Hls({lowLatencyMode: true}); hls.loadSource(url); hls.attachMedia(v);
-            hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) { hls.destroy(); loaded = false; fail(); } });
+            hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) { hls.destroy(); hls = null; loaded = false; fail(); } });
         } else fail();
     }
     function toggle() {
@@ -27,8 +48,8 @@ function initTV(box) {
         if (!loaded) load();
         v.paused ? v.play().catch(fail) : v.pause();
     }
-    v.onplaying = () => { show('.spin', false); show('.big-play', false); $('.pp', box).textContent = '⏸'; };
-    v.onpause = () => { show('.big-play', true); $('.pp', box).textContent = '▶'; };
+    v.onplaying = () => { if (embedded) return; show('.spin', false); show('.big-play', false); $('.pp', box).textContent = '⏸'; };
+    v.onpause = () => { if (embedded) return; show('.big-play', true); $('.pp', box).textContent = '▶'; };
     v.onwaiting = () => show('.spin', true);
     v.oncanplay = () => show('.spin', false);
     v.onerror = fail;
