@@ -6,7 +6,8 @@ function initTV(box) {
         <div class="perr" hidden>⚠️ TV Stream Offline<small>ກະລຸນາລໍຖ້າ...</small></div>
         <button class="big-play" aria-label="Play">▶</button>
         <div class="ctrl"><button class="pp" aria-label="Play/Pause">▶</button><span class="live-badge"><i></i>LIVE</span>
-          <input type="range" class="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"><select class="tv-quality" aria-label="ຄຸນນະພາບວິດີໂອ" title="ຄຸນນະພາບວິດີໂອ" disabled><option value="-1">Auto</option></select><button class="fs" aria-label="Fullscreen">⛶</button></div></div>
+          <input type="range" class="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"><button class="fs" aria-label="Fullscreen">⛶</button></div></div>
+      <label class="tv-quality-row">ຄຸນນະພາບ <select class="tv-quality" aria-label="ຄຸນນະພາບວິດີໂອ" title="ຄຸນນະພາບວິດີໂອ" disabled><option value="-1">Auto</option></select></label>
       <div class="now"><span class="live-badge"><i></i>LIVE</span> ລາຍການ: <b class="np">-</b></div></div>`;
     const v = $('video', box), url = CONFIG.tvUrl(), pl = $('.player', box);
     const show = (s, f) => { const element = $(s, box); if (element) element.hidden = !f; };
@@ -41,6 +42,9 @@ function initTV(box) {
         if (tunnelPlaylist) {
             embedded = true;
             if (hls) hls.destroy();
+            hls = null;
+            quality.replaceChildren(new Option('Auto · MediaMTX', '-1'));
+            quality.disabled = true;
             v.pause();
 
             const frame = document.createElement('iframe');
@@ -62,7 +66,10 @@ function initTV(box) {
         if (!/\.m3u8/i.test(url)) { v.src = url; return; }
         if (window.Hls && Hls.isSupported()) {
             hls = new Hls({ lowLatencyMode: false, liveSyncDurationCount: 4 });
-            hls.on(Hls.Events.MANIFEST_PARSED, updateQualities);
+            hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                updateQualities();
+                playVideo();
+            });
             hls.on(Hls.Events.LEVELS_UPDATED, updateQualities);
             hls.loadSource(url);
             hls.attachMedia(v);
@@ -70,10 +77,22 @@ function initTV(box) {
         } else if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;
         else fail();
     }
+    function playVideo() {
+        v.play().catch(error => {
+            if (error.name === 'NotAllowedError' || error.name === 'AbortError') {
+                show('.spin', false);
+                show('.big-play', true);
+            } else fail();
+        });
+    }
     function toggle() {
         if (invalid) return fail();
-        if (!loaded) load();
-        v.paused ? v.play().catch(fail) : v.pause();
+        if (!loaded) {
+            load();
+            if (hls || embedded) return;
+        }
+        if (v.paused) playVideo();
+        else v.pause();
     }
     v.onplaying = () => { if (embedded) return; show('.spin', false); show('.big-play', false); $('.pp', box).textContent = '⏸'; };
     v.onpause = () => { if (embedded) return; show('.big-play', true); $('.pp', box).textContent = '▶'; };
