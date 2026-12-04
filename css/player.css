@@ -26,7 +26,8 @@
 .np-box{background:rgba(30,107,255,.12);border-radius:12px;padding:10px 14px}.np-box small{color:var(--mu)}.np-box .np{font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-.ctrl .tv-quality {
+.tv-quality-row { display:flex; align-items:center; justify-content:flex-end; gap:.5rem; margin-top:.5rem; }
+.tv-quality-row .tv-quality {
     width: auto;
     max-width: 8em;
     padding: 4px;
