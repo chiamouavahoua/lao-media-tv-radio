@@ -25,3 +25,16 @@
 @keyframes eq{to{height:20px}}
 .np-box{background:rgba(30,107,255,.12);border-radius:12px;padding:10px 14px}.np-box small{color:var(--mu)}.np-box .np{font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.ctrl .tv-quality {
+    width: auto;
+    max-width: 8em;
+    padding: 4px;
+    color: white;
+    background: #202735;
+    border: 1px solid #687489;
+    border-radius: 5px;
+    font: inherit;
+    font-size: .85rem;
+}
+.ctrl .vol { min-width: 0; flex-shrink: 1; }
