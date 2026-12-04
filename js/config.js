@@ -14,7 +14,7 @@ const CONFIG = {
     TEST_RADIO_STREAM_URL: "https://ice1.somafm.com/groovesalad-128-mp3",
 
     // ບໍ່ບັງຄັບ: URL JSON ຂອງ Now Playing  ຮູບແບບ {"title":"...","host":"..."}
-    NOWPLAYING_URL: "http://115.84.112.80:8888/mystream/index.m3u8",
+    NOWPLAYING_URL: "https://config-sticks-phrase-heroes.trycloudflare.com/mystream/index.m3u8",
 
     LOGO: "images/logo.png",
     FACEBOOK_URL: "https://www.facebook.com/vte9cha",
