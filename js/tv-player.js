@@ -39,7 +39,9 @@ function initTV(box) {
         if (!/\.m3u8/i.test(url)) { v.src = url; return; }
         if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;           // native HLS
         else if (window.Hls && Hls.isSupported()) {                                  // hls.js
-            hls = new Hls({lowLatencyMode: true}); hls.loadSource(url); hls.attachMedia(v);
+            hls = new Hls({ lowLatencyMode: false, liveSyncDurationCount: 4 });
+            hls.loadSource(url);
+            hls.attachMedia(v);
             hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) { hls.destroy(); hls = null; loaded = false; fail(); } });
         } else fail();
     }
