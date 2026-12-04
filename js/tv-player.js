@@ -6,11 +6,34 @@ function initTV(box) {
         <div class="perr" hidden>⚠️ TV Stream Offline<small>ກະລຸນາລໍຖ້າ...</small></div>
         <button class="big-play" aria-label="Play">▶</button>
         <div class="ctrl"><button class="pp" aria-label="Play/Pause">▶</button><span class="live-badge"><i></i>LIVE</span>
-          <input type="range" class="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"><button class="fs" aria-label="Fullscreen">⛶</button></div></div>
+          <input type="range" class="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume"><select class="tv-quality" aria-label="ຄຸນນະພາບວິດີໂອ" title="ຄຸນນະພາບວິດີໂອ" disabled><option value="-1">Auto</option></select><button class="fs" aria-label="Fullscreen">⛶</button></div></div>
       <div class="now"><span class="live-badge"><i></i>LIVE</span> ລາຍການ: <b class="np">-</b></div></div>`;
     const v = $('video', box), url = CONFIG.tvUrl(), pl = $('.player', box);
     const show = (s, f) => { const element = $(s, box); if (element) element.hidden = !f; };
-    let hls, loaded = false, retry;
+    const quality = $('.tv-quality', box);
+    let hls, loaded = false;
+    function updateQualities() {
+        const levels = hls.levels.map((level, index) => ({ level, index }));
+        levels.sort((a, b) => b.level.height - a.level.height || b.level.bitrate - a.level.bitrate);
+        const selected = hls.manualLevel;
+        quality.replaceChildren(new Option('Auto', '-1'));
+        for (const { level, index } of levels) {
+            const bitrate = Math.round(level.bitrate / 1000) + ' kbps';
+            let label = level.height ? level.height + 'p' : bitrate;
+            if (level.height && levels.some(entry => entry.index !== index && entry.level.height === level.height)) {
+                label += ' · ' + bitrate;
+            }
+            quality.add(new Option(label, String(index)));
+        }
+        quality.value = levels.some(entry => entry.index === selected) ? String(selected) : '-1';
+        quality.disabled = levels.length === 0;
+    }
+    quality.onchange = () => {
+        if (hls) hls.nextLevel = Number(quality.value);
+    };
+    v.onloadedmetadata = () => {
+        if (!hls && v.videoHeight) quality.options[0].text = 'Auto · ' + v.videoHeight + 'p';
+    };
     let embedded = false;
     const tunnelPlaylist = /^https:\/\/[^/]+\.trycloudflare\.com\/.+\/index\.m3u8$/i.test(url);
     const fail = () => {
@@ -37,13 +60,15 @@ function initTV(box) {
     function load() {
         loaded = true; show('.perr', false); show('.spin', true);
         if (!/\.m3u8/i.test(url)) { v.src = url; return; }
-        if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;           // native HLS
-        else if (window.Hls && Hls.isSupported()) {                                  // hls.js
+        if (window.Hls && Hls.isSupported()) {
             hls = new Hls({ lowLatencyMode: false, liveSyncDurationCount: 4 });
+            hls.on(Hls.Events.MANIFEST_PARSED, updateQualities);
+            hls.on(Hls.Events.LEVELS_UPDATED, updateQualities);
             hls.loadSource(url);
             hls.attachMedia(v);
             hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) { hls.destroy(); hls = null; loaded = false; fail(); } });
-        } else fail();
+        } else if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;
+        else fail();
     }
     function toggle() {
         if (invalid) return fail();
